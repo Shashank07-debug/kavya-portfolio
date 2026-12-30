@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F7F3EC;
+  --color-parchment: #EFE8DA;
+  --color-vellum: #E7DEC9;
+  --color-stone: #D8CCB8;
+  --color-terracotta: #A44A32;
+  --color-sienna: #863D2B;
+  --color-olive: #56614A;
+  --color-timber: #6B4A32;
+  --color-charcoal: #1E1B18;
+  --color-ink-muted: #5C544B;
+  --color-obsidian: #15120F;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #F7F3EC;
+  --surface: #EFE8DA;
+  --line: #D8CCB8;
+  --ink: #1E1B18;
+  --ink-muted: #5C544B;
+  --accent: #A44A32;
+  --accent-deep: #863D2B;
+  --olive: #56614A;
+  --timber: #6B4A32;
+  --dark: #15120F;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  /* Custom subtle architectural scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #EFE8DA;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #B9A890;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #A44A32;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Subtle architectural drafting grid backdrop */
+.drafting-grid {
+  background-image:
+    linear-gradient(to right, rgba(107, 74, 50, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(107, 74, 50, 0.055) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+.drafting-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(247, 243, 236, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 243, 236, 0.045) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Subtle paper grain overlay — non-blocking, ultra-light */
+.paper-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Split text utility */
+.split-line {
+  overflow: hidden;
+  display: block;
+}
+
+/* Architectural frame corner ticks */
+.arch-frame {
+  position: relative;
+}
+
+/* Ensure Lenis smooth scrolling plays nicely */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Image hover zoom container */
+.img-reveal-wrap {
+  overflow: hidden;
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom cursor disabled on touch devices */
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor-el {
+    display: none !important;
+  }
+}
