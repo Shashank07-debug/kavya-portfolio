@@ -2,114 +2,92 @@
 
 This repository is configured for automatic deployment to **GitHub Pages** using **GitHub Actions**.
 
-Expected live URL (replace `YOUR-GITHUB-USERNAME` with your real GitHub username):
-
-```text
-https://YOUR-GITHUB-USERNAME.github.io/kavya-architecture-portfolio/
-```
+- **GitHub Repository:** https://github.com/Shashank07-debug/kavya-portfolio
+- **Owner:** `Shashank07-debug`
+- **Repository name:** `kavya-portfolio`
+- **Expected live URL:** https://Shashank07-debug.github.io/kavya-portfolio/
 
 ---
 
 ## 1. Prerequisites
 
-- A GitHub account.
-- **Git** installed locally (`git --version`).
-- Repository name set to **`kavya-architecture-portfolio`** (Public).
-  > If you choose a different repository name, update `base` in `vite.config.ts` to match `'/<your-repo-name>/'` before pushing.
-- **Node.js 22** (used inside GitHub Actions automatically; optional locally if you want to test builds).
+- Git installed locally (`git --version`).
+- Repository remote set to `https://github.com/Shashank07-debug/kavya-portfolio.git` (already configured as `origin`).
+- `base: '/kavya-portfolio/'` in `vite.config.ts` (already configured).
+- **Node.js 22** runs automatically inside GitHub Actions.
 
 ---
 
-## 2. Create the GitHub Repository
+## 2. Enable GitHub Pages (Required One-Time Manual Setup)
 
-1. Sign in to GitHub and click **New repository**.
-2. Set **Repository name** to: `kavya-architecture-portfolio`.
-3. Set **Visibility** to **Public**.
-4. Leave **Initialize with README**, **.gitignore**, and **license** **unchecked** (this project already has its own files and `.gitignore`).
-5. Click **Create repository**.
+If you previously saw this error in GitHub Actions:
+
+> `Get Pages site failed. Please verify that the repository has Pages enabled and configured to build using GitHub Actions.`
+
+It means GitHub Pages has not been turned on with the **GitHub Actions** source in the repository settings yet.
+
+1. Open https://github.com/Shashank07-debug/kavya-portfolio/settings/pages
+2. Under **Build and deployment** → **Source**, select **GitHub Actions** (do **not** select "Deploy from a branch").
+3. Save if prompted.
+
+> This is a GitHub repository setting that must be enabled once by the repository owner. After it is enabled, re-run the workflow or push to `main`.
 
 ---
 
-## 3. Initialize Git and Commit Locally
-
-Open a terminal inside the project root (`E:\kavya portfolio`):
+## 3. Commit and Push Deployment Fixes
 
 ```bash
-git init
-git branch -M main
-git add .
-git commit -m "Initial portfolio commit ready for GitHub Pages"
-```
-
-> Note: `.gitignore` excludes `node_modules/`, `dist/`, `.env*`, IDE files, and build caches. All source files (`src/`), extracted web assets (`public/assets/`), `package.json`, `package-lock.json`, `vite.config.ts`, `.github/workflows/deploy.yml`, and the original studio PDFs remain included unless you choose to remove PDFs later.
-
----
-
-## 4. Connect the Remote and Push to `main`
-
-Replace `YOUR-GITHUB-USERNAME` with your actual GitHub username:
-
-```bash
-git remote add origin https://github.com/YOUR-GITHUB-USERNAME/kavya-architecture-portfolio.git
-git push -u origin main
+git status
+git add vite.config.ts DEPLOYMENT.md
+git commit -m "Configure GitHub Pages base path for kavya-portfolio"
+git push origin main
 ```
 
 ---
 
-## 5. Enable GitHub Pages (One-Time Setup)
+## 4. How Automatic Deployment Works
 
-1. Open your repository on GitHub.
-2. Go to **Settings** → **Pages**.
-3. Under **Build and deployment** → **Source**, select **GitHub Actions** (do **not** choose "Deploy from a branch").
-4. Save if prompted.
-
----
-
-## 6. Run / Watch the GitHub Actions Deployment
-
-- Every push to `main` automatically triggers **`.github/workflows/deploy.yml`**.
-- You can also trigger it manually anytime from the **Actions** tab → **Deploy Architecture Portfolio to GitHub Pages** → **Run workflow**.
-- The workflow performs:
+- Every push to the `main` branch automatically runs `.github/workflows/deploy.yml`.
+- You can also trigger it manually from **Actions** → **Deploy Architecture Portfolio to GitHub Pages** → **Run workflow**.
+- Workflow steps:
   1. Checkout repository (`actions/checkout@v4`)
-  2. Set up Node.js 22 (`actions/setup-node@v4`)
-  3. Install locked dependencies (`npm ci`)
+  2. Setup Node.js 22 with npm cache (`actions/setup-node@v4`)
+  3. Install dependencies (`npm ci`)
   4. TypeScript validation (`npx tsc --noEmit`)
   5. Production build (`npm run build`)
-  6. SPA fallback creation (`cp dist/index.html dist/404.html`)
-  7. Upload artifact & deploy to GitHub Pages (`actions/configure-pages@v5`, `actions/upload-pages-artifact@v3`, `actions/deploy-pages@v4`)
+  6. Generate SPA fallback (`cp dist/index.html dist/404.html`)
+  7. Configure GitHub Pages (`actions/configure-pages@v5`)
+  8. Upload `dist` artifact (`actions/upload-pages-artifact@v3`)
+  9. Deploy to GitHub Pages (`actions/deploy-pages@v4`)
 
 ---
 
-## 7. Verify the Deployment
+## 5. Verify Deployment
 
-Once the **build** and **deploy** jobs turn green in the **Actions** tab:
+Once both the **build** and **deploy** jobs pass in the **Actions** tab:
 
-1. Open `https://YOUR-GITHUB-USERNAME.github.io/kavya-architecture-portfolio/`.
-2. Confirm the preloader, hero renders, all 8 project chapters, and Kavya's portrait load properly.
-3. Open a deep project page (for example, `.../works/masterplan-site`) and press **Refresh** (`F5`) — `dist/404.html` loads the SPA and React Router renders the exact project page cleanly.
-   > Note: GitHub Pages serves `404.html` with an HTTP `404` status code on direct deep-link refresh even though the page renders normally in the browser.
+1. Open https://Shashank07-debug.github.io/kavya-portfolio/
+2. Verify the hero renders, all 8 project chapters, and Kavya's portrait load properly.
+3. Open a nested route directly (e.g. `https://Shashank07-debug.github.io/kavya-portfolio/works/masterplan-site`) and press **Refresh** (`F5`) — `dist/404.html` loads the SPA and React Router renders the exact page.
 4. Test the `mailto:` and `tel:` links and copy buttons in the Contact section.
 
 ---
 
-## 8. Publishing Future Updates
-
-After editing any file in the project:
+## 6. Future Updates
 
 ```bash
 git add .
 git commit -m "Describe your update"
-git push
+git push origin main
 ```
 
-GitHub Actions automatically rebuilds and republishes the site to GitHub Pages.
+GitHub Actions automatically rebuilds and republishes the latest site.
 
 ---
 
-## 9. Troubleshooting Failed Deployments
+## 7. Troubleshooting
 
-- **404 on images or blank white page**: Check that the repository name matches `base: '/kavya-architecture-portfolio/'` in `vite.config.ts` exactly (case-sensitive).
-- **Workflow fails on `npm ci`**: Make sure `package-lock.json` is committed and in sync with `package.json`.
-- **Workflow fails on `npx tsc --noEmit`**: Run `npx tsc --noEmit` locally to see the exact TypeScript error before pushing.
-- **Pages deployment permission error**: Confirm **Settings → Pages → Source** is set to **GitHub Actions** and the repository allows Actions (`Settings → Actions → General`).
-- **Missing PDF/image assets**: Verify `public/assets/` was not ignored and was committed (`git ls-files public/assets`).
+- **`Get Pages site failed`**: Enable **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+- **Assets 404 or blank page**: Confirm `vite.config.ts` uses `base: '/kavya-portfolio/'` matching the exact repo name `kavya-portfolio`.
+- **`npm ci` fails**: Ensure `package-lock.json` is committed and matches `package.json`.
+- **Actions permission error**: Check **Settings → Actions → General** allows workflows to run.
